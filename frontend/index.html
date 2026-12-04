@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aero 新品展示平台</title>
+  <link rel="stylesheet" href="/css/showcase.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="/index.html" class="brand-lockup">
+        <span class="brand-mark">AERO</span>
+        <span class="brand-sub">新品展示與採購目錄</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="主導覽列">
+        <a href="/index.html" class="active">產品展示</a>
+        <a href="/inquiry.html">客戶詢價</a>
+        <a href="/admin.html">後台管理</a>
+      </nav>
+
+      <div id="user-panel" class="user-panel"></div>
+    </div>
+  </header>
+
+  <section class="editorial-band">
+    <div class="editorial-inner">
+      <h1 class="editorial-title">Aero 商務硬體與周邊規格目錄</h1>
+      <div class="editorial-meta">
+        <p class="editorial-desc">
+          依裝置類型與關鍵字即時篩選規格與建議售價，並可將多項設備加入右側暫存清單或直接前往詢價。
+        </p>
+        <div class="catalog-counter">
+          目前顯示：<strong id="catalog-count">--</strong> 項上架產品
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section aria-label="產品目錄與篩選">
+      <div class="filter-toolbar">
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="產品分類快速切換">
+          <button type="button" class="category-tab is-active" data-category="全部">全部</button>
+          <button type="button" class="category-tab" data-category="輸入裝置">輸入裝置</button>
+          <button type="button" class="category-tab" data-category="簡報配件">簡報配件</button>
+          <button type="button" class="category-tab" data-category="儲存裝置">儲存裝置</button>
+          <button type="button" class="category-tab" data-category="音訊裝置">音訊裝置</button>
+          <button type="button" class="category-tab" data-category="電腦主機">電腦主機</button>
+        </div>
+
+        <div class="search-controls">
+          <label class="select-wrap" for="category-select">
+            <span>分類</span>
+            <select id="category-select">
+              <option value="全部">全部</option>
+              <option value="輸入裝置">輸入裝置</option>
+              <option value="簡報配件">簡報配件</option>
+              <option value="儲存裝置">儲存裝置</option>
+              <option value="音訊裝置">音訊裝置</option>
+              <option value="電腦主機">電腦主機</option>
+            </select>
+          </label>
+
+          <div class="search-input-group">
+            <input type="text" id="keyword-input" placeholder="輸入產品名稱、型號或規格..." aria-label="搜尋關鍵字" />
+            <button type="button" id="btn-search" class="btn-primary">篩選</button>
+            <button type="button" id="btn-reset" class="btn-ghost">重設</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid">
+        <div class="catalog-state">載入產品資料中...</div>
+      </div>
+    </section>
+
+    <aside class="draft-rail" aria-label="詢價暫存清單">
+      <div class="draft-rail-header">
+        <h2>詢價暫存清單</h2>
+        <span class="draft-count-badge" id="draft-count">0 項</span>
+      </div>
+
+      <ul id="draft-list" class="draft-list">
+        <li class="muted">尚未加入任何產品</li>
+      </ul>
+
+      <div class="draft-summary">
+        <div class="draft-total-row">
+          <span>暫存小計（未含運）</span>
+          <span class="draft-total-value" id="draft-subtotal">NT$ 0</span>
+        </div>
+        <a href="/inquiry.html" id="draft-inquiry-cta" class="draft-cta is-disabled">前往客戶詢價單</a>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

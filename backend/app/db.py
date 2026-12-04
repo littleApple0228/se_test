@@ -10,6 +10,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 USE_POSTGRES = bool(DATABASE_URL)
+_db_initialized = False
 
 # Fallback in-memory data ONLY when DATABASE_URL is not configured yet
 MEMORY_STORE = {
@@ -101,6 +102,8 @@ MEMORY_STORE = {
 
 @contextmanager
 def get_db_connection():
+    if USE_POSTGRES and not _db_initialized:
+        init_database()
     conn = psycopg.connect(DATABASE_URL, row_factory=dict_row)
     try:
         yield conn
@@ -114,15 +117,21 @@ def get_db_connection():
 
 def init_database():
     """Initialize PostgreSQL tables and seed data if DATABASE_URL is configured."""
+    global _db_initialized
+    if _db_initialized:
+        return
     if not USE_POSTGRES:
         print("[WARN] 未設定 DATABASE_URL，目前使用記憶體暫存模式。")
         print("       請複製 .env.example 為 .env 並填入 PostgreSQL / Neon 連線字串。")
+        _db_initialized = True
         return
 
     schema_sql = (ROOT_DIR / "database" / "schema.sql").read_text(encoding="utf-8")
     seed_sql = (ROOT_DIR / "database" / "seed.sql").read_text(encoding="utf-8")
-    with get_db_connection() as conn:
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         with conn.cursor() as cur:
             cur.execute(schema_sql)
             cur.execute(seed_sql)
+        conn.commit()
+    _db_initialized = True
     print("[OK] PostgreSQL / Neon 資料庫初始化完成。")
